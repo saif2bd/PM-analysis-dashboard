@@ -32,7 +32,7 @@ causes of pollution episodes.
 ## Folder structure
 
 ```
-ccs3133_streamlit_dashboard/
+PM-analysis-dashboard/
 ├── app.py                       # entry point: page config, shared sidebar filters, navigation
 ├── app_pages/                   # the six pages (routed by st.navigation in app.py)
 │   ├── 1_Overview.py
@@ -123,7 +123,7 @@ Use the folder that contains `app.py` as the working directory.
 **Windows (PowerShell)**
 
 ```powershell
-cd ccs3133_streamlit_dashboard
+cd PM-analysis-dashboard
 python -m venv .venv
 .venv\Scripts\activate
 python -m pip install -r requirements.txt
@@ -133,7 +133,7 @@ python -m streamlit run app.py
 **macOS / Linux**
 
 ```bash
-cd ccs3133_streamlit_dashboard
+cd PM-analysis-dashboard
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -175,7 +175,7 @@ modes, reset and filter persistence work.
 ## Isolation
 
 Everything for the dashboard lives in this folder. It reads only its own `data/` copies at runtime, uses relative
-paths, and wrote nothing elsewhere in the PM2.5 project. Deleting `ccs3133_streamlit_dashboard/` leaves the project
+paths, and wrote nothing elsewhere in the PM2.5 project. Deleting `PM-analysis-dashboard/` leaves the project
 exactly as it was.
 
 ## Team
