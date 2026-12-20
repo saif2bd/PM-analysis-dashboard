@@ -1,0 +1,31 @@
+[theme]
+base = "light"
+primaryColor = "#1b66b0"
+backgroundColor = "#f6f8fa"
+secondaryBackgroundColor = "#eaeff4"
+textColor = "#1d2b3a"
+grayBackgroundColor = "#e6ecf2"
+grayTextColor = "#4a5866"
+linkColor = "#1b66b0"
+borderColor = "#dbe2e9"
+showWidgetBorder = true
+baseRadius = "6px"
+font = "sans serif"
+headingFontSizes = ["1.5rem", "1.2rem", "1.02rem", "0.95rem", "0.9rem", "0.85rem"]
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+metricValueFontSize = "1.55rem"
+metricValueFontWeight = 600
+
+[theme.sidebar]
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f4f7"
+
+[server]
+headless = true
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"

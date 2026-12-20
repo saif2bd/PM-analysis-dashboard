@@ -1,0 +1,32 @@
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.streamlit/secrets.toml
+
+# Virtual environments
+.venv/
+.venv-1/
+venv/
+env/
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local development files
+.vscode/
+.DS_Store
+
+# Secrets
+.streamlit/secrets.toml
+.env
+.env.*
+
+# Temporary files
+*.log
+*.tmp
