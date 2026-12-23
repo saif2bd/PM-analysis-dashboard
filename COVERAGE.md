@@ -1,4 +1,4 @@
-# Rubric coverage
+# Coverage
 
 Status key: **Done** = implemented, rendered and covered by automated tests (headless page rendering plus the
 calculation and data tests). Page names refer to the dashboard's navigation; "Methods" = *Dataset, methods and
