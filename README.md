@@ -1,184 +1,284 @@
-# Metropolitan PM2.5 Air Quality and Monitoring Completeness Dashboard, 2021–2024
 
-CCS3133 Information Visualisation — *Design and Development of an Interactive Data Visualization Dashboard for
-Data-Driven Decision Making*. Domain: environment. Built with **Python, Streamlit and Plotly**.
 
-## Overview
+# Metropolitan PM2.5 Air Quality & Monitoring Completeness Dashboard
 
-An interactive, multi-page dashboard of daily fine-particle (PM2.5) concentrations measured at **92 monitoring
-sites** in the **10 US metropolitan areas** with the most eligible monitors (Philadelphia, Las Vegas, Phoenix,
-Chicago, New York, San Francisco, Boston, Minneapolis, Pittsburgh, Cincinnati), **1 January 2021 – 31 December
-2024**. It covers both pollution levels and the completeness and reliability of the monitoring record.
+### Interactive Data Visualization for Data-Driven Environmental Decision Making
 
-## Objectives
+<p align="center">
+  <a href="https://pm-analysis-dashboard.streamlit.app/">
+    <img src="https://img.shields.io/badge/Live_Dashboard-Visit_App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" />
+  </a>
+  <a href="https://github.com/saif2bd/PM-analysis-dashboard">
+    <img src="https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github&logoColor=white" />
+  </a>
+</p>
 
-1. Compare PM2.5 levels between metros and over time.
-2. Reveal seasonal patterns and unusual episodes.
-3. Show where and when monitoring data are missing and how long the gaps last.
-4. Make the preprocessing decisions (removals, flags) transparent.
-5. Show how strongly nearby monitors agree, which tells analysts how well a neighbour can stand in for a missing day.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Framework-Streamlit-FF4B4B?logo=streamlit&logoColor=white" />
+  <img src="https://img.shields.io/badge/Visualization-Plotly-3F4F75?logo=plotly&logoColor=white" />
+  <img src="https://img.shields.io/badge/Testing-Pytest-0A9EDC?logo=pytest&logoColor=white" />
+  <img src="https://img.shields.io/badge/Domain-Environment-2E8B57" />
+</p>
 
-## Intended users and decisions supported
+---
 
-| User | Decisions supported |
-|---|---|
-| Environmental / air-quality analysts | Which metros and months need attention; whether averages are driven by a few extreme days; which neighbours could fill gaps |
-| Monitoring-network managers | Which sites and metros have the most missing data or long outages; where maintenance or redundancy would help most |
-| Report readers | A transparent, documented view of data provenance and processing before numbers are used |
+## 📌 Project Information
 
-The dashboard describes concentrations at fixed monitors. It does not estimate personal exposure, health effects or
-causes of pollution episodes.
+<div align="center">
+<table align="center">
+  <tr><th>Item</th><th>Details</th></tr>
+  <tr><td>Course</td><td>CCS3133 – Information Visualisation</td></tr>
+  <tr><td>University</td><td>Albukhary International University</td></tr>
+  <tr><td>School</td><td>School of Computing and Informatics</td></tr>
+  <tr><td>Semester</td><td>Semester 1 (2026/2027-UGP)</td></tr>
+  <tr><td>Lecturer</td><td>Assoc. Prof. Ts. Dr. Leelavathi Rajamanickam</td></tr>
+  <tr><td>Submission</td><td>22 December 2026</td></tr>
+  <tr><td>Domain</td><td>Environment – Air Quality</td></tr>
+</table>
+</div>
 
-## Folder structure
+### 👥 Project Team
 
-```
+<div align="center">
+<table align="center">
+  <tr><th>Team Member</th><th>Student ID</th></tr>
+  <tr><td>Win Yan Naing Htut</td><td>AIU24102196</td></tr>
+  <tr><td>Mohammad Saiful Islam</td><td>AIU23102302</td></tr>
+  <tr><td>Nay Paing Oo</td><td>AIU24102194</td></tr>
+  <tr><td>Jahid Hassan Noor</td><td>AIU24102058</td></tr>
+</table>
+</div>
+
+---
+
+## 📖 Overview
+
+An interactive, multi-page dashboard analysing **PM2.5 air pollution and monitoring completeness** across 10 major metropolitan areas in the United States.
+
+The project analyses daily measurements from **92 monitoring sites between 2021 and 2024**, using interactive visualizations to explore pollution trends, seasonal patterns, geographical relationships, missing observations, and monitoring reliability.
+
+### 🎯 Key Objectives
+
+- Compare PM2.5 concentrations across metropolitan areas.
+- Identify temporal trends, seasonal patterns, and unusual pollution episodes.
+- Analyse missing observations and monitoring gaps.
+- Improve transparency in data preprocessing and outlier detection.
+- Investigate correlations between neighbouring monitoring stations.
+
+## 📊 Dataset at a Glance
+
+<details>
+<summary><b>Dataset statistics</b></summary>
+
+<div align="center">
+<table align="center">
+  <tr><th>Metric</th><th>Value</th></tr>
+  <tr><td>Monitoring sites</td><td>92</td></tr>
+  <tr><td>Metropolitan areas</td><td>10</td></tr>
+  <tr><td>Analysis period</td><td>2021–2024</td></tr>
+  <tr><td>Raw records</td><td>3,242,020</td></tr>
+  <tr><td>Observed site-days</td><td>129,372</td></tr>
+  <tr><td>Expected site-day grid</td><td>134,412</td></tr>
+  <tr><td>Monitoring coverage</td><td>96.25%</td></tr>
+</table>
+</div>
+
+**Data sources:**
+
+- [US EPA AirData](https://aqs.epa.gov/aqsweb/airdata/download_files.html) – PM2.5 daily summary data (parameter 88101).
+- EPA Site Register (`aqs_sites`) – Monitoring-site characteristics.
+- US Census Bureau – July 2023 CBSA metropolitan delineation.
+
+</details>
+
+## 🖥️ Dashboard Features
+
+The dashboard contains six interactive analytical pages:
+
+<div align="center">
+<table align="center">
+  <tr><th>Page</th><th>Key Features</th></tr>
+  <tr><td><b>1. Overview</b></td><td>KPIs, monitoring-site map, metro rankings, key findings, and data coverage.</td></tr>
+  <tr><td><b>2. Trends & Seasonality</b></td><td>Daily/weekly/monthly trends, seasonal heatmaps, and 95% confidence intervals.</td></tr>
+  <tr><td><b>3. Distribution & Comparison</b></td><td>Histograms, box plots, descriptive statistics, and correlation analysis.</td></tr>
+  <tr><td><b>4. Data Quality & Missingness</b></td><td>Missing-data patterns, monitoring gaps, outlier analysis, and preprocessing exclusions.</td></tr>
+  <tr><td><b>5. Spatial Relationships</b></td><td>Distance-correlation analysis, distance bands, and monitoring-pair comparisons.</td></tr>
+  <tr><td><b>6. Dataset, Methods & Evaluation</b></td><td>Data dictionary, preprocessing documentation, methodology, limitations, and evaluation.</td></tr>
+</table>
+</div>
+
+### ⚙️ Interactive Functionality
+
+- Shared metropolitan and date filters.
+- Additional year, month, site, and outlier filters.
+- Persistent filters across dashboard pages.
+- Interactive charts and statistical summaries.
+- CSV data downloads.
+- Dynamic analytical insights.
+
+## 🔬 Data Preprocessing
+
+<div align="center">
+<table align="center">
+  <tr><th>Issue</th><th>Treatment</th></tr>
+  <tr><td>Measurement duration</td><td>Retained 1-hour sampling summaries.</td></tr>
+  <tr><td>Exceptional events</td><td>Removed excluded duplicates when included readings existed.</td></tr>
+  <tr><td>Measurement methods</td><td>Applied T640 measurement-lineage selection.</td></tr>
+  <tr><td>Insufficient support</td><td>Removed days with fewer than 18 hourly values.</td></tr>
+  <tr><td>Duplicate/co-located sites</td><td>Retained representative monitoring series.</td></tr>
+  <tr><td>Invalid records</td><td>Checked PM2.5 values and geographical coordinates.</td></tr>
+  <tr><td>Outliers</td><td>Flagged using robust z-scores and neighbour disagreement.</td></tr>
+  <tr><td>Missing observations</td><td>Preserved missing values without imputation.</td></tr>
+</table>
+</div>
+
+## 🛠️ Technology Stack
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,git,github,vscode" alt="Python, Git, GitHub and VS Code" />
+</p>
+
+<div align="center">
+<table align="center">
+  <tr><th>Technology</th><th>Purpose</th></tr>
+  <tr><td>Python</td><td>Data processing and analytical calculations</td></tr>
+  <tr><td>Streamlit</td><td>Interactive dashboard development</td></tr>
+  <tr><td>Plotly</td><td>Interactive data visualization</td></tr>
+  <tr><td>Pandas / NumPy</td><td>Data manipulation and numerical analysis</td></tr>
+  <tr><td>Pytest</td><td>Automated testing</td></tr>
+  <tr><td>Git / GitHub</td><td>Version control and source-code management</td></tr>
+</table>
+</div>
+
+## 📁 Project Structure
+
+```text
 PM-analysis-dashboard/
-├── app.py                       # entry point: page config, shared sidebar filters, navigation
-├── app_pages/                   # the six pages (routed by st.navigation in app.py)
+│
+├── app.py
+├── app_pages/
 │   ├── 1_Overview.py
 │   ├── 2_Trends_and_Seasonality.py
 │   ├── 3_Distribution_and_Comparison.py
 │   ├── 4_Data_Quality_and_Missingness.py
 │   ├── 5_Spatial_Relationships.py
 │   └── 6_Dataset_Methods_and_Evaluation.py
+│
 ├── src/
-│   ├── config.py                # paths, data contracts, labels, colour system
-│   ├── data_loader.py           # cached loading + schema/type validation
-│   ├── filters.py               # FilterState, pure filter functions, sidebar widgets
-│   ├── statistics.py            # descriptive stats, panel means, gaps, distance bands
-│   ├── charts.py                # Plotly figure builders
-│   ├── insights.py              # short data-derived findings (at most three per page)
-│   ├── content.py               # preprocessing record shown on the methods page
-│   └── ui.py                    # page header, cards, KPI strip, insights, downloads
-├── scripts/prepare_dashboard_data.py   # copies the data bundle from the project into data/
-├── data/                        # local copies + MANIFEST.csv (checksums, rows, date ranges)
-├── tests/                       # pytest: data contract, calculations, filters, charts, headless pages
-├── .streamlit/config.toml       # light theme (colours, type sizes, borders)
-├── team_info.toml               # team names / student IDs (to be completed by the team)
-├── requirements.txt             # dashboard-only, pinned
-├── README.md · DATA_PROVENANCE.md · RUBRIC_COVERAGE.md
+│   ├── config.py
+│   ├── data_loader.py
+│   ├── filters.py
+│   ├── statistics.py
+│   ├── charts.py
+│   ├── insights.py
+│   ├── content.py
+│   └── ui.py
+│
+├── scripts/
+├── data/
+├── tests/
+├── .streamlit/
+├── team_info.toml
+├── requirements.txt
+├── README.md
+├── DATA_PROVENANCE.md
+
 ```
 
-The pages folder is called `app_pages/` rather than `pages/` on purpose: Streamlit auto-discovers a `pages/`
-folder, and a page opened by URL would then run without the shared filters in `app.py`.
+## 🚀 Installation & Setup
 
-## Data source
-
-- **US EPA AirData** daily summary files for PM2.5 local conditions (parameter 88101),
-  https://aqs.epa.gov/aqsweb/airdata/download_files.html — 3,242,020 raw records with 29 variables in the four
-  2021–2024 files (4,000,854 across the five files 2021–2025 that the project downloaded; 2025 rows were only
-  counted, never analysed here).
-- **EPA site register** (`aqs_sites`) for elevation, land use and location setting.
-- **US Census Bureau CBSA delineation, July 2023** for metro membership.
-
-The analytical dataset is **129,372 observed site-days** on a 134,412 site-day grid (coverage 96.25%). See
-`DATA_PROVENANCE.md` for every copied file and its role.
-
-## Preprocessing summary (done by the project notebook, documented in the dashboard)
-
-| Issue | Treatment |
-|---|---|
-| Non-hourly summaries (24-hour / block averages) | Removed: only `Sample Duration = '1 HOUR'` daily summaries kept |
-| Exceptional-event duplicates | 'Excluded' variant removed when the 'Included' reading exists |
-| T640 measurement lineage | Original methods 236/238 removed; aligned 636/638 preferred over corrected 736/738 |
-| Co-located / duplicate series | One reference series per site; exact duplicates checked (none found) |
-| Invalid values / coordinates | Non-finite or outside [-10, 2000] µg/m³ and invalid coordinates checked (none found); non-contiguous-US sites removed |
-| Insufficient daily support | Days with fewer than 18 hourly values removed |
-| Co-located locations | Sites within 1 km of a more representative site removed |
-| Outliers | **Flagged, not removed** (robust z > 5 within site-month, or neighbour disagreement) |
-| Missing values | Kept as missing on a full site × date grid; gaps measured, never filled |
-| Elevation recorded as 0 m (dashboard) | Treated as not recorded (placeholder) |
-
-## Pages
-
-| Page | Content |
-|---|---|
-| **Overview** | Six key figures; US site map (colour = mean PM2.5, size = coverage); ranked metro bars with medians; three findings; observed-vs-missing donut; metro summary table and CSV in an expander |
-| **Trends and seasonality** | *Over time*: daily/weekly/monthly lines as a comparison (up to three metros highlighted) or small multiples. *Seasonality*: metro × month / year heatmap. *Confidence intervals*: monthly reference panel with 95% CI and site counts |
-| **Distribution and comparison** | *Distribution*: histogram (log and zoom options, outlier flag) and box plots by metro or month. *Statistics*: descriptive table by metro, year or month. *Frequencies*: categorical counts. *Relationships*: site scatter and metro correlation matrix |
-| **Data quality and missingness** | *Coverage overview*: missing share by metro, gap lengths, simultaneous gaps. *Missingness patterns*: site × period heatmap. *Outliers and support*: outlier share, hourly support. *Preprocessing exclusions*: rows removed per step |
-| **Spatial relationships** | Distance vs correlation scatter with 25 km binned median and IQR; distance-band table; band × pair-type box plot; pair filters |
-| **Dataset, methods and evaluation** | Dataset; searchable data dictionary with measurement levels; full preprocessing record; design rationale; findings and limitations; evaluation; rubric map; sources and team |
-
-Each analytical page follows one order: title and active filters, key figures or findings, charts, optional detail.
-Definitions and source notes sit in the *Notes and source* popover and the (?) tooltips.
-
-**Shared filters (sidebar):** *All metros* or *Choose metros*, and the date range, are always visible. *More filters*
-holds years, months, monitoring sites and the flagged-outlier toggle. *Reset filters* restores the defaults. Filters
-persist across pages and drive the KPIs, charts, tables, insights and downloads. Page-level controls add time
-resolution, grouping, log scales, zoom, pair type and minimum overlap.
-
-## Visualisation rationale (short)
-
-Charts were chosen for the question each answers: ranked bars from zero for comparing levels, lines and small
-multiples for change over time, heatmaps for two categorical axes, histograms and box plots for distributions,
-scatter plots for relationships, a map for location. Ten metros cannot be told apart by colour, so metros are encoded
-by position, labels and small multiples; hue is used for at most three series and always with a second cue (line
-style, marker shape or printed values), with other metros in grey. The full table is on the *Dataset, methods and evaluation* page.
-
-## Installation and running
-
-Use the folder that contains `app.py` as the working directory.
-
-**Windows (PowerShell)**
-
-```powershell
-cd PM-analysis-dashboard
-python -m venv .venv
-.venv\Scripts\activate
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
-```
-
-**macOS / Linux**
+**Prerequisites:** Python 3.11 or newer and Git.
 
 ```bash
+# Clone repository
+git clone https://github.com/saif2bd/PM-analysis-dashboard.git
+
+# Enter project directory
 cd PM-analysis-dashboard
-python3 -m venv .venv
+
+# Create virtual environment
+python -m venv .venv
+```
+
+**Activate environment:**
+
+Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+macOS / Linux:
+
+```bash
 source .venv/bin/activate
+```
+
+**Install dependencies and launch:**
+
+```bash
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Streamlit prints a local URL (normally http://localhost:8501). Python 3.11 or newer is required; the pinned versions
-were tested with Python 3.14.5 on Windows 11.
+Open the local URL provided by Streamlit (normally `http://localhost:8501`).
 
-## Tests
+## 🧪 Testing
 
-```
+Run the automated test suite:
+
+```bash
 python -m pytest -q
 ```
 
-The tests check that every bundle file exists and matches its manifest checksum, the data contracts, date parsing,
-unique site IDs, join completeness, agreement with the notebook (KPIs, metro statistics, reference panel, gap runs),
-the statistics and filter functions, that chart builders return titled Plotly figures, and (headless, with
-Streamlit's AppTest) that every page renders without exceptions with default, restrictive, single-day and empty filters, and that the metro
-modes, reset and filter persistence work.
+Tests cover data integrity, schema validation, statistical calculations, filtering, chart generation, and dashboard page rendering under different filter configurations.
 
-## Known limitations
+## ⚠️ Limitations
 
-- Values are daily means at fixed monitors; they are not personal exposure and imply nothing about health effects.
-- The 10 metros and 92 sites were chosen by monitor count and do not represent all US areas.
-- No emission-source or weather data, so the dashboard shows when levels were high, not why.
-- Site-pair correlations (2021–2023) and the monthly reference panel are fixed notebook exports; they do not respond
-  to every filter (the pages say so).
-- Light theme only; cards stack in narrow windows, but the layout targets laptop and desktop screens; Plotly charts have limited screen-reader support.
-- The project's imputation experiment had only been run in pilot mode, so no imputation results are shown.
-- No formal usability study has been carried out.
+- Analysis covers only 10 metropolitan areas and 92 monitoring sites.
+- Daily monitor measurements do not represent personal exposure or health effects.
+- Weather and emission-source variables are not included.
+- Some spatial correlations and reference panels use fixed notebook exports.
+- Imputation results are not included because the experiment remains at pilot stage.
+- No formal usability study has been conducted.
 
-## Replacing the data bundle
+## 📚 Additional Documentation
 
-1. Re-run the project notebook so that `working/dashboard_data/` and `working/tables/` are up to date.
-2. From this folder run `python scripts/prepare_dashboard_data.py` (or pass `--project-root PATH`).
-3. Run `python -m pytest -q`. The tests that compare against the notebook's own tables will flag any contract change.
+<div align="center">
+<table align="center">
+  <tr><th>File</th><th>Description</th></tr>
+  <tr><td><code>DATA_PROVENANCE.md</code></td><td>Dataset sources, files, checksums, and coverage.</td></tr>
+  <tr><td><code>RUBRIC_COVERAGE.md</code></td><td>Project rubric and requirement mapping.</td></tr>
+  <tr><td><code>README.md</code></td><td>Project overview and setup instructions.</td></tr>
+</table>
+</div>
 
-## Isolation
+## 🔄 Updating the Dataset
 
-Everything for the dashboard lives in this folder. It reads only its own `data/` copies at runtime, uses relative
-paths, and wrote nothing elsewhere in the PM2.5 project. Deleting `PM-analysis-dashboard/` leaves the project
-exactly as it was.
+After updating the original project notebook, regenerate the dashboard data:
 
-## Team
+```bash
+python scripts/prepare_dashboard_data.py
+```
 
-Course and team details are read from `team_info.toml`. Member names and student IDs were not found in the project
-files, so they are left blank there for the team to fill in.
+Then validate the updated data:
+
+```bash
+python -m pytest -q
+```
+
+The dashboard operates independently using its own local data copies and relative paths without modifying the original PM2.5 research project.
+
+---
+
+<p align="center">
+  <b>Developed by Team CCS3133 – Information Visualisation</b> assignment team
+  <br/>
+  School of Computing and Informatics
+  <br/>
+  Albukhary International University
+  <br/><br/>
+  <i>Turning air-quality data into meaningful environmental insights.</i>
+</p>
+
